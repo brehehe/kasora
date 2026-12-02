@@ -1,0 +1,92 @@
+@import 'tailwindcss';
+
+@source '../js';
+
+@source not '../../src';
+@source not '../../storage';
+@source not '../../target';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+    --canvas: #f7f8f6;
+    --surface: #ffffff;
+    --surface-muted: #eef2ef;
+    --foreground: #15231c;
+    --muted-foreground: #53635a;
+    --border: #dde5df;
+    --primary: #047857;
+    --primary-foreground: #ffffff;
+    --income: #047857;
+    --expense: #b42318;
+    --warning: #92400e;
+    --focus: #047857;
+}
+
+.dark {
+    --canvas: #101614;
+    --surface: #17201c;
+    --surface-muted: #202b25;
+    --foreground: #ecf3ee;
+    --muted-foreground: #a7b8ad;
+    --border: #34453b;
+    --primary: #6ee7b7;
+    --primary-foreground: #10251b;
+    --income: #6ee7b7;
+    --expense: #fda29b;
+    --warning: #fcd34d;
+    --focus: #6ee7b7;
+}
+
+@theme inline {
+    --font-sans:
+        'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-canvas: var(--canvas);
+    --color-surface: var(--surface);
+    --color-surface-muted: var(--surface-muted);
+    --color-foreground: var(--foreground);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-border: var(--border);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-income: var(--income);
+    --color-expense: var(--expense);
+    --color-warning: var(--warning);
+    --color-focus: var(--focus);
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+}
+
+@layer base {
+    html {
+        font-family: var(--font-sans);
+        color: var(--foreground);
+        background-color: var(--canvas);
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    *:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+    }
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums lining-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
